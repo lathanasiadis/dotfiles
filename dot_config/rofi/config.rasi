@@ -1,0 +1,147 @@
+configuration {
+    modes: "drun,window";
+    show-icons: true;
+    icon-theme: "Papirus";
+    drun-match-fields: "name,keywords";
+    drun-display-format: "{name}";
+    sidebar-mode: true;
+    combi-modes: "window,drun";
+    window-format: "{w} {c} {t}";
+    display-combi: " Switch to";
+    display-window: " Windows";
+    display-drun: "󰌧 Launch";
+    timeout {
+        action: "kb-cancel";
+        delay:  0;
+    }
+    filebrowser {
+        directories-first: true;
+        sorting-method:    "name";
+    }
+}
+
+//configuration {
+    //modes: "dmenu";
+    //show-icons: false;
+//}
+
+* {
+    //catppuccin colors
+    rosewater: #f2d5cf;
+    flamingo: #eebebe;
+    pink: #f4b8e4;
+    mauve: #ca9ee6;
+    red: #e78284;
+    maroon: #ea999c;
+    peach: #ef9f76;
+    yellow: #e5c890;
+    green: #a6d189;
+    teal: #81c8be;
+    sky: #99d1db;
+    sapphire: #85c1dc;
+    blue: #8caaee;
+    lavender: #babbf1;
+    text: #c6d0f5;
+    subtext1: #b5bfe2;
+    subtext0: #a5adce;
+    overlay2: #949cbb;
+    overlay1: #838ba7;
+    overlay0: #737994;
+    surface2: #626880;
+    surface1: #51576d;
+    surface0: #414559;
+    base: #303446;
+    mantle: #292c3c;
+    crust: #232634;
+
+    // Font
+    font: "Iosevka Nerd Font 14";
+
+    // Vars to be inherited
+    foreground: @text;
+    background: @base;
+
+    selected-normal-foreground: @blue;
+    selected-normal-background: @surface1;
+    
+    // Alternate = every second row
+    alternate-normal-foreground: @text;
+    alternate-normal-background: @base;
+
+    // Active: currently active window (for window switching)
+    active-foreground: @teal;
+    active-background: @base;
+
+    // Alternate Active: active window in current workspace, when the last
+    // focused window is in another. 
+    // In this config, I treat it as a normal entry
+    alternate-active-foreground: @text;
+    alternate-active-background: @base;
+
+    selected-active-foreground: @blue;
+    selected-active-background: @surface1;
+}
+
+window {
+    border: 3px;
+    border-radius: 12px;
+    border-color: @blue;
+    //width: 30%;
+}
+
+listview {
+    scrollbar: false;    
+    border: 2px dash 0px 2px dash;
+    columns: 1;
+    lines: 7; 
+}
+
+inputbar {
+    padding: 10px;
+    // Explicitly name children to disable showing the amount of results
+    children: [ prompt, textbox-prompt-colon, entry ];
+}
+
+prompt, textbox-prompt-colon, entry {
+    padding: 5px;
+}
+prompt, textbox-prompt-colon {
+    text-color: @base;
+    background-color: @teal;
+}
+
+element, element-text, button {
+    padding: 5px;
+    highlight: bold;
+}
+// Center text w.r.t. icon
+element-text {
+    vertical-align: 0.5;
+}
+element-icon {
+    size: 3ch;
+}
+
+button {
+    background-color: @base;
+    text-color: @text;
+}
+button selected {
+    background-color: @base;
+    text-color: @blue;
+}
+
+// red text color for warnings
+textbox {
+    text-color: @red;
+}
+
+
+
+
+
+
+
+
+
+
