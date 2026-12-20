@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+
+shopt -s nullglob globstar
+
+user=0
+if [[ $1 == "--user" ]]; then
+    user=1
+    shift
+fi
+
+if [[ -z $WAYLAND_DISPLAY ]] && [[ -z $DISPLAY ]]; then
+    echo "Error: No Wayland or X11 display detected" >&2
+    exit 1
+fi
+
+prefix=${PASSWORD_STORE_DIR-~/.password-store}
+password_files=( "$prefix"/**/*.gpg )
+password_files=( "${password_files[@]#"$prefix"/}" )
+password_files=( "${password_files[@]%.gpg}" )
+
+password=$(printf '%s\n' "${password_files[@]}" | dmenu "$@")
+
+if [[ -z $password ]]; then
+    notify-send "Pass" "No account selected!"
+    exit
+fi
+
+if [[ $user -eq 0 ]]; then
+    pass show -c "$password" 2>/dev/null
+    notify-send "Pass" "Copied password to clipboard!"
+    sleep 45 && notify-send "Pass" "Password cleared from clipboard."
+else
+    login=$(pass show "$password" | sed -n "s/login: \\(.*\\)/\\1/p")
+    if [[ -z $login ]]; then
+        notify-send "Pass" "No login information found!"
+        exit 1
+    fi
+    wl-copy $login
+    notify-send "Pass" "Copied to clipboard!"
+fi
