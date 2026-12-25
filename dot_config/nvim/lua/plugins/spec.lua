@@ -7,7 +7,7 @@ return {
         opts = {},
         config = function(_, opts)
             vim.o.termguicolors = true
-            vim.o.background = 'dark'
+            vim.o.background = 'light'
             require('solarized').setup(opts)
             vim.cmd.colorscheme 'solarized'
         end,
@@ -62,38 +62,6 @@ return {
             'nvim-neorg/tree-sitter-norg-meta',
         }
     },
-    --    {
-        -- "jake-stewart/multicursor.nvim",
-        -- branch = "1.0",
-        -- config = function()
-            --     local mc = require("multicursor-nvim")
-            --     mc.setup()
-            --
-            --     local set = vim.keymap.set
-            --
-            --     set({"n", "x"}, "<C-A-up>", function() mc.lineAddCursor(-1) end)
-            --     set({"n", "x"}, "<C-A-down>", function() mc.lineAddCursor(1) end)
-            --
-            --     mc.addKeymapLayer(function(layerSet)
-                --
-                -- 	-- Select a different cursor as the main one.
-                -- 	layerSet({"n", "x"}, "<left>", mc.prevCursor)
-                -- 	layerSet({"n", "x"}, "<right>", mc.nextCursor)
-                --
-                -- 	-- Delete the main cursor.
-                -- 	layerSet({"n", "x"}, "<leader>x", mc.deleteCursor)
-                --
-                -- 	-- Enable and clear cursors using escape.
-                -- 	layerSet("n", "<esc>", function()
-                    -- 	    if not mc.cursorsEnabled() then
-                    -- 		mc.enableCursors()
-                    -- 	    else
-                    -- 		mc.clearCursors()
-                    -- 	    end
-                    -- 	end)
-                    --     end)
-                    -- end
-                    --    },
     {
         "Olical/conjure",
     },
