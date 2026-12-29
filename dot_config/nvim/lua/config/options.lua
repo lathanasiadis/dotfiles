@@ -13,7 +13,7 @@ local options = {
     showtabline = 2,
     numberwidth = 4,
     langmap="ΑA,ΒB,ΓG,ΔD,ΕE,ΖZ,ΗH,ΘU,ΙI,ΚK,ΛL,ΜM,ΝN,ΞJ,ΟO,ΠP,ΡR,ΣS,ΤT,ΥY,ΦF,ΧX,ΨC,ΩV,αa,βb,γg,δd,εe,ζz,ηh,θu,ιi,κk,λl,μm,νn,ξj,οo,πp,ρr,σs,τt,υy,φf,χx,ψc,ωv",
-    --conceallevel=2
+    conceallevel=2
     --clipboard = "unnamedplus"
 }
 
