@@ -42,6 +42,7 @@ return {
             load = {
                 ["core.defaults"] = {},
                 ["core.export"] = {},
+                ["core.summary"] = {},
                 ["core.concealer"] = {
                     config = {
                         folds = true
@@ -54,7 +55,12 @@ return {
                         },
                         default_workspace = "notes"
                     }
-                }
+                },
+                ["core.journal"] = {
+                    config = {
+                        strategy = "flat"
+                    }
+                },
             }
         },
         dependencies = {
