@@ -1,5 +1,4 @@
 local opts = { noremap = true, silent = true }
---local keymap = vim.api.nvim_set_keymap
 local keymap = vim.keymap.set
 
 --keymap("", "<Space>", "<Nop>", opts)
@@ -13,8 +12,8 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 keymap("v", "p", '"_dP', opts) 
 
 -- stay in visual mode when indenting
-keymap("v", "<", "<gv", opts)
-keymap("v", ">", ">gv", opts)
+-- keymap("v", "<", "<gv", opts)
+-- keymap("v", ">", ">gv", opts)
 
 -- move text up/down (normal mode)
 keymap("n", "<A-k>", ":m -2<CR>", opts)

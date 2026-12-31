@@ -69,6 +69,20 @@ return {
         }
     },
     {
+        'nvim-orgmode/orgmode',
+        -- event = 'VeryLazy',
+        lazy = false,
+        config = function()
+            require('orgmode').setup({
+                org_agenda_files = '~/Documents/orgfiles/**/*',
+                org_default_notes_file = '~/Documents/orgfiles/refile.org',
+                org_todo_keywords = {'TODO', 'DOING', '|', 'DONE'}
+            })
+            -- Experimental LSP support
+            vim.lsp.enable('org')
+        end,
+    },
+    {
         "Olical/conjure",
     },
     {
